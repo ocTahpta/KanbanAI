@@ -44,7 +44,6 @@ def _pick(options: list) -> str:
 # ---------------------------------------------------------------------------
 # Función de compatibilidad legada
 # ---------------------------------------------------------------------------
-print("GEMINI KEY:", settings.GEMINI_API_KEY)
 def _analyze_tasks_fallback(tasks: List[TaskRead], columns: List[Any] = None) -> Dict[str, Any]:
     if columns is None:
         columns = []
@@ -381,17 +380,17 @@ def analyze_kanban_board(tasks: list, columns: list) -> dict:
     now_date = date.today()
 
     # ── Umbrales calibrados — ajusta aquí si necesitas más/menos sensibilidad ──
-    STAGNANT_DAYS          = 5    # días sin actividad para considerar estancada (era 3, muy agresivo)
-    OVERLOAD_THRESHOLD     = 5    # tareas activas por persona para alertar sobrecarga (era 4)
-    BOTTLENECK_WARN_ABS    = 6    # tareas en columna sin WIP limit para warning (era 4)
-    BOTTLENECK_DANGER_ABS  = 10   # tareas en columna sin WIP limit para danger (era 7)
-    HIGH_PRIO_RATIO        = 0.6  # porcentaje de alta prioridad para alertar inflación (era 0.5)
-    HIGH_PRIO_MIN_TASKS    = 6    # mínimo de tareas totales para evaluar inflación (era 4)
-    BACKLOG_HIGH_PRIO_MIN  = 3    # alta prioridad en backlog para alertar (era 2)
-    BACKLOG_INFLATED_MIN   = 7    # tareas en backlog para considerar inflado (era 5)
-    DONE_EMPTY_SPRINT_MIN  = 8    # tareas totales para alertar Done vacío (era 5)
-    BOTTLENECK_REL_RATIO   = 3    # columna X veces más grande que la siguiente (era 2x+1)
-    BOTTLENECK_REL_MIN     = 4    # mínimo en columna actual para alerta relativa (era 3)
+    STAGNANT_DAYS          = 5    # días sin actividad para considerar estancada
+    OVERLOAD_THRESHOLD     = 5    # tareas activas por persona para alertar sobrecarga
+    BOTTLENECK_WARN_ABS    = 3    # tareas en columna sin WIP limit para warning
+    BOTTLENECK_DANGER_ABS  = 6    # tareas en columna sin WIP limit para danger
+    HIGH_PRIO_RATIO        = 0.6  # porcentaje de alta prioridad para alertar inflación
+    HIGH_PRIO_MIN_TASKS    = 4    # mínimo de tareas totales para evaluar inflación
+    BACKLOG_HIGH_PRIO_MIN  = 2    # alta prioridad en backlog para alertar
+    BACKLOG_INFLATED_MIN   = 4    # tareas en backlog para considerar inflado
+    DONE_EMPTY_SPRINT_MIN  = 6    # tareas totales para alertar Done vacío
+    BOTTLENECK_REL_RATIO   = 2    # columna X veces más grande que la siguiente
+    BOTTLENECK_REL_MIN     = 3    # mínimo en columna actual para alerta relativa
 
     response: dict = {
         "board_status":    "El tablero fluye adecuadamente.",

@@ -25,3 +25,6 @@ email-validator==2.2.0         # Validar formato de emails en schemas
 httpx==0.28.1                  # Cliente HTTP async para tests de FastAPI
 pytest==8.3.5
 pytest-asyncio==0.25.3
+
+# ─── IA ──────────────────────────────────────────────────────
+google-generativeai==0.8.4

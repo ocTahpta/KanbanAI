@@ -14,7 +14,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kanbanai}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kanbanai} -d ${POSTGRES_DB:-kanbanai_db}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -29,9 +29,25 @@ services:
       - "5173:5173"
     environment:
       - CHOKIDAR_USEPOLLING=true
-    command: sh -c "npm install && npm run dev"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"  # ← CAMBIO
+    #command: sh -c "npm install && npm run dev"
     depends_on:
       - db
+    
+  backend:
+    image: python:3.11-slim
+    container_name: kanbanai_backend
+    working_dir: /app
+    volumes:
+    - ./backend:/app
+    ports:
+    - "8000:8000"
+    command: sh -c "pip install -r requirements.txt && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    environment:
+    - DATABASE_URL=postgresql://kanbanai:kanbanai_pass@db:5432/kanbanai_db
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   postgres_data:

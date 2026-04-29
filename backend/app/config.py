@@ -1,17 +1,8 @@
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from dotenv import load_dotenv
 import os
 
-# Cargar .env manualmente desde la raíz del backend
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ENV_PATH = os.path.join(BASE_DIR, ".env")
-
-load_dotenv(ENV_PATH)
-
-print("ENV PATH:", ENV_PATH)
-print("GEMINI DESDE DOTENV:", os.getenv("GEMINI_API_KEY"))
 class Settings(BaseSettings):
     """
     Configuración central de la aplicación.
@@ -20,7 +11,11 @@ class Settings(BaseSettings):
     """
 
     # ─── Base de datos ─────────────────────────────────────────────
-    DATABASE_URL: str = "postgresql://kanbanai:kanbanai_pass@localhost:5432/kanbanai_db"
+    DATABASE_URL: str = os.getenv(
+    "DATABASE_URL",
+    "postgresql://kanbanai:kanbanai_pass@db:5432/kanbanai_db"
+)
+    
 
     # ─── JWT ───────────────────────────────────────────────────────
     SECRET_KEY: str = "change-this-in-production"

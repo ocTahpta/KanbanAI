@@ -20,13 +20,16 @@ app = FastAPI(
 # En producción, reemplaza allow_origins con tu dominio real.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+    "http://localhost:5173",
+    "http://192.168.1.7:5173",
+],
     allow_credentials=True,    # Necesario para enviar cookies / headers de auth
     allow_methods=["*"],       # GET, POST, PUT, PATCH, DELETE, OPTIONS
     allow_headers=["*"],       # Authorization, Content-Type, etc.
 )
 
-# ─── Routers ──────────────────────────────────────────────────────────────────
+# Routers
 from app.routers import auth, users, projects, columns, tasks, history, notifications, ai, invitations
 app.include_router(auth.router, prefix=settings.API_V1_PREFIX)
 app.include_router(users.router, prefix=settings.API_V1_PREFIX)
@@ -60,3 +63,4 @@ def health_check():
     Retorna 200 OK si el servidor responde correctamente.
     """
     return {"status": "healthy", "version": "1.0.1 (Roles & Invites)"}
+

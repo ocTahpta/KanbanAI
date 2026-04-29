@@ -1,115 +1,46 @@
-# KanbanAI
+# 🎯 KanbanAI - Gestor Ágil Inteligente
 
-KanbanAI es una plataforma académica de gestión de proyectos ágiles. Combina la visualización tradicional de tableros Kanban con un **motor heurístico avanzado de Scrum Master** y un **asistente de Inteligencia Artificial** para ayudar a equipos a identificar cuellos de botella, mitigar riesgos y automatizar la creación inicial de tareas de manera inteligente.
+Bienvenido a **KanbanAI**, una plataforma académica diseñada para facilitar la gestión de proyectos de desarrollo de software integrando herramientas de Inteligencia Artificial y dinámicas metodológicas ágiles.
 
-## Tecnologías Usadas
+## 🧠 ¿Qué es KanbanAI?
+KanbanAI es un tablero Kanban colaborativo vitaminado. A diferencia de un Trello o Jira tradicional, KanbanAI incluye dos superpoderes:
+1. **Generación de Tareas Asistida:** Convierte una simple descripción de proyecto en historias de usuario/tareas utilizando Google Gemini.
+2. **Scrum Master Virtual:** Analiza constantemente el flujo de trabajo de tu equipo utilizando un motor heurístico de alta velocidad para detectar tareas vencidas, personas sobrecargadas, cuellos de botella y violaciones a límites WIP, proporcionándote alertas en tiempo real.
 
-El sistema está construido bajo un enfoque de arquitectura Cliente-Servidor (REST API) de tres capas:
+## 🛠️ Stack Tecnológico
+* **Frontend:** React.js, Vite, TailwindCSS
+* **Backend:** Python, FastAPI, SQLAlchemy, Alembic
+* **Base de Datos:** PostgreSQL
+* **Infraestructura:** Docker & Docker Compose
+* **Inteligencia:** Motor Heurístico Propio + Google Gemini API
 
-**Frontend:**
-- React 18
-- Vite
-- React Router DOM
-- Axios (con interceptores JWT)
-- `@hello-pangea/dnd` (para funcionalidad Drag & Drop)
-- CSS (diseño responsivo y dinámico)
+## 🚀 Cómo correr el proyecto (Quickstart)
 
-**Backend:**
-- Python 3.9+
-- FastAPI (framework asíncrono y de alto rendimiento)
-- SQLAlchemy (ORM)
-- Alembic (Gestión de migraciones)
-- Pydantic (Validación de datos y DTOs)
-- Passlib & Python-jose (Autenticación y tokens JWT)
+El proyecto está completamente dockerizado. Solo necesitas Docker Desktop instalado.
 
-**IA e Integraciones:**
-- Google Gemini API (`google-generativeai`)
-
-## Instalación Paso a Paso
-
-1. **Clonar el repositorio:**
+1. **Clona o descarga el repositorio.**
+2. **Abre una terminal en la raíz del proyecto.**
+3. **Levanta los contenedores:**
    ```bash
-   git clone <url-del-repositorio>
-   cd KanbanAi-main
+   docker-compose up --build
    ```
-
-2. **Configuración del Backend:**
+4. **Ejecuta las migraciones de la base de datos (En otra terminal):**
    ```bash
-   cd backend
-   python -m venv venv
-   source venv/bin/activate  # En Windows: venv\Scripts\activate
-   pip install -r requirements.txt
-   alembic upgrade head      # Aplicar migraciones de la base de datos
+   docker exec kanbanai_backend alembic upgrade head
    ```
+5. **Accede a la aplicación:** Abre tu navegador en `http://localhost:5173`
 
-3. **Configuración del Frontend:**
-   ```bash
-   cd ../frontend
-   npm install
-   ```
+> **Nota para exposiciones:** Si deseas acceder desde tu teléfono móvil u otro PC en la red, consulta la [Guía de Despliegue en LAN (DEPLOY.md)](./DEPLOY.md).
 
-## Variables de Entorno
+## 📚 Documentación
 
-Debes crear dos archivos `.env` independientes:
+En la carpeta [`/docs`](./docs) encontrarás toda la documentación técnica y académica:
+* 🏛️ [Arquitectura del Sistema](./docs/arquitectura.md)
+* 📖 [Manual de Usuario](./docs/manual_usuario.md)
+* ⚙️ [Manual Técnico](./docs/manual_tecnico.md)
+* 🤖 [Uso de Inteligencia Artificial](./docs/uso_ia.md)
+* ✅ [Reporte de Pruebas](./docs/pruebas.md)
 
-**En `backend/.env`:**
-```ini
-GEMINI_API_KEY=tu_api_key_de_google_aqui
-# Configuración adicional de base de datos o JWT Secret Key según config.py
-```
-
-**En `frontend/.env`:**
-```ini
-VITE_API_URL=http://localhost:8000/api/v1
-```
-
-## Ejecución del Sistema
-
-Para levantar el entorno de desarrollo completo, necesitas ejecutar ambos servicios.
-
-**Ejecutar Backend:**
-```bash
-cd backend
-source venv/bin/activate # (o venv\Scripts\activate)
-uvicorn app.main:app --reload
-```
-*La documentación automática (Swagger UI) estará disponible en `http://localhost:8000/docs`.*
-
-**Ejecutar Frontend:**
-```bash
-cd frontend
-npm run dev
-```
-*La interfaz estará disponible en `http://localhost:5173`.*
-
-## Uso de la IA
-
-KanbanAI incorpora Inteligencia Artificial (Google Gemini) para agilizar la fase de planificación. Al ingresar un requerimiento en lenguaje natural (ej. *"Necesito un módulo de login seguro"*), la IA actúa como un Scrum Master generando de 4 a 7 tareas estructuradas (análisis, diseño, desarrollo, pruebas), asegurando consistencia metodológica. Si la API falla, el sistema cuenta con un fallback interno de alta disponibilidad.
-
-## Estructura del Proyecto
-
-```text
-KanbanAi-main/
-├── backend/                  # Servidor de aplicaciones y API REST
-│   ├── app/
-│   │   ├── core/             # Configuraciones principales
-│   │   ├── models/           # Entidades de Base de Datos (SQLAlchemy)
-│   │   ├── routers/          # Controladores HTTP por dominio
-│   │   ├── schemas/          # Validadores de datos (Pydantic)
-│   │   ├── services/         # Lógica de negocio e integraciones de IA
-│   │   ├── tests/            # Pruebas automatizadas
-│   │   ├── utils/            # Funciones auxiliares
-│   │   └── main.py           # Entrypoint de FastAPI
-│   ├── alembic/              # Migraciones
-│   └── requirements.txt      # Dependencias de Python
-├── frontend/                 # Interfaz de usuario SPA
-│   ├── src/
-│   │   ├── api/              # Cliente HTTP (Axios)
-│   │   ├── components/       # Componentes reutilizables de React
-│   │   ├── context/          # Manejo de estado global
-│   │   ├── hooks/            # Custom hooks
-│   │   └── pages/            # Vistas principales
-│   ├── package.json          # Dependencias de Node.js
-│   └── vite.config.js        # Configuración del bundler
-└── docs/                     # Documentación técnica y funcional
-```
+---
+*Proyecto académico desarrollado para la asignatura Electiva IA.*
+*Equipo:* [Tu Nombre Aquí]
